@@ -1,73 +1,78 @@
 <div class="row">
+  <div class="col s4">
+    <div class="card">
+      <div class="card-content">
+        <span class="card-title">Region Form</span>
 
-<div class="col s4">
+        <div class="input-field">
+          <input type="text" [(ngModel)]="region.name" />
+          <label>Region Name</label>
+        </div>
 
-<div class="card">
-<div class="card-content">
+        <div class="input-field">
+          <select [(ngModel)]="region.country">
+            <option *ngFor="let c of countries" [ngValue]="c">
+              {{ c.name }}
+            </option>
+          </select>
 
-<span class="card-title">Region Form</span>
+          <label>Country</label>
+        </div>
 
-<div class="input-field">
-<input type="text" [(ngModel)]="region.name">
-<label>Region Name</label>
-</div>
+        <button class="btn blue" (click)="saveRegion()">Save</button>
 
-<div class="input-field">
+        <p
+          *ngIf="formError"
+          style="color: #c62828; font-weight: 600; margin-top: 10px"
+        >
+          {{ formError }}
+        </p>
+      </div>
+    </div>
+  </div>
 
-<select [(ngModel)]="region.country">
-<option *ngFor="let c of countries" [ngValue]="c">
-{{c.name}}
-</option>
+  <div class="col s8">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Buscar region o pais"
+      class="browser-default"
+      style="margin-bottom: 12px"
+    />
 
-</select>
+    <p>Total: {{ filteredRegions.length }}</p>
 
-<label>Country</label>
+    <div class="mini-chart" *ngIf="regionsByCountry.length">
+      <h6>Top paises por numero de regiones</h6>
 
-</div>
+      <div class="bar-row" *ngFor="let item of regionsByCountry">
+        <span class="label">{{ item.country }}</span>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="item.percent"></div>
+        </div>
+        <span class="value">{{ item.count }}</span>
+      </div>
+    </div>
 
-<button class="btn blue" (click)="saveRegion()">
-Save
-</button>
+    <table class="striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Country</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
 
-</div>
-</div>
+      <tbody>
+        <tr *ngFor="let r of filteredRegions">
+          <td>{{ r.id }}</td>
+          <td>{{ r.name }}</td>
+          <td>{{ r.country?.name }}</td>
 
-</div>
-
-
-<div class="col s8">
-
-<table class="striped">
-
-<thead>
-<tr>
-<th>ID</th>
-<th>Name</th>
-<th>Country</th>
-<th>Actions</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr *ngFor="let r of regions">
-
-<td>{{r.id}}</td>
-<td>{{r.name}}</td>
-<td>{{r.country?.name}}</td>
-
-<td>
-
- 
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

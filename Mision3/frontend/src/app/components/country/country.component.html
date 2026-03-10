@@ -1,11 +1,23 @@
 <h2>Countries</h2>
 
-<input type="text" [(ngModel)]="newCountry.name" placeholder="Country name">
+<input type="text" [(ngModel)]="newCountry.name" placeholder="Country name" />
 
 <button (click)="saveCountry()">Guardar</button>
 
+<p *ngIf="formError" style="color: #c62828; font-weight: 600">
+  {{ formError }}
+</p>
+
+<input
+  type="text"
+  [(ngModel)]="searchTerm"
+  placeholder="Buscar pais en tiempo real"
+/>
+
+<p>Total: {{ filteredCountries.length }}</p>
+
 <ul>
-  <li *ngFor="let c of countries">
-    {{c.name}}
+  <li *ngFor="let c of filteredCountries">
+    {{ c.name }}
   </li>
 </ul>
